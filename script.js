@@ -271,6 +271,46 @@ function renderActividades() {
 }
 
 // ---------- Formulario de inscripción ----------
+// Las respuestas se envían al Google Form "WomenTech Registros".
+// Si se cambia el formulario, actualizar la URL y los códigos entry.*: se obtienen
+// en Google Forms con ⋮ > "Obtener vínculo prellenado" (cada pregunta aparece
+// en el vínculo como entry.NÚMERO=valor).
+const GOOGLE_FORM = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLScrts-zeNpFvddjm3H2IyyAq9F0prxm21o53jJmvrgLH40rxA/formResponse',
+  campos: {
+    nombre: 'entry.1485953118',
+    correo: 'entry.1875862099',
+    perfil: 'entry.27644506',
+    programa: 'entry.1890424282',
+    ruta: 'entry.906089821',
+    autorizacion: 'entry.1542243545'
+  }
+};
+
+function textoOpcion(select) {
+  const opcion = select.options[select.selectedIndex];
+  return opcion ? opcion.textContent.trim() : '';
+}
+
+function enviarAGoogleForms(form) {
+  const ruta = buscarRuta(form.ruta.value);
+  const valores = {
+    nombre: form.nombre.value.trim(),
+    correo: form.correo.value.trim(),
+    perfil: textoOpcion(form.perfil),
+    programa: textoOpcion(form.programa),
+    ruta: ruta ? ruta.nombre : textoOpcion(form.ruta),
+    autorizacion: 'Sí autoriza (' + new Date().toLocaleString('es-CO') + ')'
+  };
+  const cuerpo = new URLSearchParams();
+  Object.keys(GOOGLE_FORM.campos).forEach(function (clave) {
+    cuerpo.append(GOOGLE_FORM.campos[clave], valores[clave]);
+  });
+  // Google no permite leer la respuesta desde otra página (modo no-cors):
+  // la promesa solo falla si no hay conexión.
+  return fetch(GOOGLE_FORM.url, { method: 'POST', mode: 'no-cors', body: cuerpo });
+}
+
 function iniciarInscripcion() {
   const form = document.getElementById('form-inscripcion');
   if (!form) return;
@@ -301,17 +341,33 @@ function iniciarInscripcion() {
     }
     const datos = Object.fromEntries(new FormData(form).entries());
     datos.fecha = new Date().toISOString();
-    // Sin servidor todavía: se guarda en el navegador para no perder el envío.
+    // Copia de respaldo en el navegador por si el envío falla.
     const guardadas = JSON.parse(localStorage.getItem('wtech-inscripciones') || '[]');
     guardadas.push(datos);
     localStorage.setItem('wtech-inscripciones', JSON.stringify(guardadas));
 
-    const ruta = buscarRuta(datos.ruta);
-    document.getElementById('exito-nombre').textContent = datos.nombre.split(' ')[0];
-    document.getElementById('exito-ruta').textContent = ruta ? ruta.nombre : 'la ruta que mejor se adapte a ti';
-    form.classList.add('hidden');
-    exito.classList.remove('hidden');
-    exito.focus();
+    const boton = form.querySelector('button[type="submit"]');
+    const textoBoton = boton.querySelector('span');
+    boton.disabled = true;
+    boton.classList.add('opacity-70', 'cursor-wait');
+    textoBoton.textContent = 'Enviando…';
+
+    enviarAGoogleForms(form).then(function () {
+      const ruta = buscarRuta(datos.ruta);
+      document.getElementById('exito-nombre').textContent = datos.nombre.trim().split(' ')[0];
+      document.getElementById('exito-ruta').textContent = ruta ? ruta.nombre : 'la ruta que mejor se adapte a ti';
+      form.classList.add('hidden');
+      exito.classList.remove('hidden');
+      exito.focus();
+    }).catch(function () {
+      error.textContent = 'No pudimos enviar tu inscripción. Revisa tu conexión a internet e inténtalo de nuevo.';
+      error.classList.remove('hidden');
+      reiniciarAnimacion(error, 'sacudir');
+    }).finally(function () {
+      boton.disabled = false;
+      boton.classList.remove('opacity-70', 'cursor-wait');
+      textoBoton.textContent = 'Enviar inscripción';
+    });
   });
 
   document.getElementById('nueva-inscripcion').addEventListener('click', function () {
