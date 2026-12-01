@@ -44,39 +44,43 @@
       box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.25);
     }
   </style>
+<script defer="" src="script.js"></script>
 </head>
-<body class="bg-white text-slate-800 font-sans antialiased selection:bg-pink-500 selection:text-white">
-<!-- BEGIN: MainHeader -->
-<header class="bg-[#0b1033] sticky top-0 z-50 px-6 lg:px-16 py-4 shadow-md">
-<div class="max-w-7xl mx-auto flex items-center justify-between">
-<!-- Logo Women Tech UCatólica -->
-<a class="flex flex-col text-white tracking-tight leading-none group" data-purpose="site-logo" href="#">
-<span class="font-display font-black text-xl lg:text-2xl tracking-wider uppercase text-white flex items-center gap-1.5">
-          WOMEN <span class="text-[#F02875]">TECH</span>
-</span>
-<span class="text-[9px] lg:text-[10px] tracking-[0.25em] text-gray-300 font-medium uppercase mt-0.5">
-          UCATÓLICA
-        </span>
+<body class="flex flex-col min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-pink-500 selection:text-white">
+<!-- BEGIN: MainHeader (compartido) -->
+<header class="sticky top-0 z-50 bg-[#070b1e]/95 backdrop-blur border-b border-white/10" data-purpose="site-navigation-header">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+<a aria-label="WomenTech UCatólica - Inicio" class="flex flex-col tracking-tight" href="pantalla_inicio.html">
+<div class="flex items-center space-x-1.5 leading-none">
+<span class="text-white font-black text-xl tracking-wider">WOMEN</span>
+<span class="text-[#ec1d6c] font-black text-xl tracking-wider">TECH</span>
+</div>
+<span class="text-[10px] text-sky-300 font-semibold tracking-widest pl-0.5 mt-0.5">UCATÓLICA</span>
 </a>
-<!-- Main Navigation Menu -->
-<nav class="hidden md:flex items-center space-x-7 lg:space-x-10 text-sm font-medium text-white/90">
-<a class="hover:text-white transition-colors" href="#">Inicio</a>
-<a class="hover:text-white transition-colors" href="#">Quiénes somos</a>
-<div class="relative py-1">
-<a class="text-white font-semibold" href="#">Rutas de formación</a>
-<!-- Active tab bottom border indicator -->
-<div class="absolute bottom-[-17px] left-0 right-0 h-[3px] bg-[#F02875] rounded-full"></div>
-</div>
-<a class="hover:text-white transition-colors" href="#">Actividades</a>
-<a class="hover:text-white transition-colors" href="#">Aliados</a>
+<nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-8 text-sm font-medium">
+<a class="text-slate-300 hover:text-white transition-colors py-2" href="pantalla_inicio.html">Inicio</a>
+<a class="text-slate-300 hover:text-white transition-colors py-2" href="pantalla_quienessomos.html">Quiénes somos</a>
+<a aria-current="page" class="text-white font-semibold relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#ec1d6c]" href="pantalla_rutasdeformacion.html">Rutas de formación</a>
+<a class="text-slate-300 hover:text-white transition-colors py-2" href="pantalla_actividades.html">Actividades</a>
+<a class="text-slate-300 hover:text-white transition-colors py-2" href="pantalla_quienessomos.html#aliados">Aliados</a>
 </nav>
-<!-- CTA Inscríbete Header Button -->
-<div>
-<a class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs lg:text-sm font-semibold text-white bg-[#F02875] hover:bg-[#d81b60] shadow-md shadow-pink-600/30 transition-all duration-200" href="#inscripcion">
-          Inscríbete
-        </a>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-bold text-white bg-[#ec1d6c] hover:bg-[#d4135e] transition-all shadow-md" href="pantalla_inscripcion.html">Inscríbete</a>
+<button aria-controls="menu-movil" aria-expanded="false" aria-label="Abrir menú" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-white border border-white/20 hover:bg-white/10" data-menu-toggle="" type="button">
+<svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"></path></svg>
+</button>
 </div>
 </div>
+<nav aria-label="Navegación móvil" class="hidden lg:hidden border-t border-white/10 bg-[#070b1e]" id="menu-movil">
+<div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1 text-base">
+<a class="px-3 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white" href="pantalla_inicio.html">Inicio</a>
+<a class="px-3 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white" href="pantalla_quienessomos.html">Quiénes somos</a>
+<a aria-current="page" class="px-3 py-3 rounded-lg text-white font-semibold bg-white/10" href="pantalla_rutasdeformacion.html">Rutas de formación</a>
+<a class="px-3 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white" href="pantalla_actividades.html">Actividades</a>
+<a class="px-3 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white" href="pantalla_quienessomos.html#aliados">Aliados</a>
+<a class="mt-2 text-center px-6 py-3 rounded-full font-bold text-white bg-[#ec1d6c] hover:bg-[#d4135e]" href="pantalla_inscripcion.html">Inscríbete</a>
+</div>
+</nav>
 </header>
 <!-- END: MainHeader -->
 <main>
@@ -129,7 +133,7 @@
 <section class="max-w-7xl mx-auto px-6 lg:px-16 py-8" data-purpose="routes-grid">
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
 <!-- Card 1: WTech Spark -->
-<article class="bg-[#1565C0] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-spark">
+<article class="bg-[#1565C0] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-spark" style="position:relative">
 <div>
 <!-- Icon: Bombilla / Spark -->
 <div class="w-14 h-14 mb-6 flex items-center justify-start text-white">
@@ -143,7 +147,7 @@
             </p>
 </div>
 <div>
-<a aria-label="Ver detalles de WTech Spark" class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#1565C0] transition-colors" href="#">
+<a aria-label="Ver detalles de WTech Spark" class="after:absolute after:inset-0 inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#1565C0] transition-colors" href="pantalla_detalle.html?ruta=spark">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
@@ -151,7 +155,7 @@
 </div>
 </article>
 <!-- Card 2: WTech Talents -->
-<article class="bg-[#283593] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-talents">
+<article class="bg-[#283593] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-talents" style="position:relative">
 <div>
 <!-- Icon: Cerebro / Habilidades -->
 <div class="w-14 h-14 mb-6 flex items-center justify-start text-white">
@@ -165,7 +169,7 @@
             </p>
 </div>
 <div>
-<a aria-label="Ver detalles de WTech Talents" class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#283593] transition-colors" href="#">
+<a aria-label="Ver detalles de WTech Talents" class="after:absolute after:inset-0 inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#283593] transition-colors" href="pantalla_detalle.html?ruta=talents">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
@@ -173,7 +177,7 @@
 </div>
 </article>
 <!-- Card 3: WTech Connect -->
-<article class="bg-[#8E24AA] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-connect">
+<article class="bg-[#8E24AA] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-connect" style="position:relative">
 <div>
 <!-- Icon: Conexión / Comunidad -->
 <div class="w-14 h-14 mb-6 flex items-center justify-start text-white">
@@ -187,7 +191,7 @@
             </p>
 </div>
 <div>
-<a aria-label="Ver detalles de WTech Connect" class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#8E24AA] transition-colors" href="#">
+<a aria-label="Ver detalles de WTech Connect" class="after:absolute after:inset-0 inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#8E24AA] transition-colors" href="pantalla_detalle.html?ruta=connect">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
@@ -195,7 +199,7 @@
 </div>
 </article>
 <!-- Card 4: WTech Labs -->
-<article class="bg-[#C2185B] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-labs">
+<article class="bg-[#C2185B] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-labs" style="position:relative">
 <div>
 <!-- Icon: Matraz / Laboratorio -->
 <div class="w-14 h-14 mb-6 flex items-center justify-start text-white">
@@ -209,7 +213,7 @@
             </p>
 </div>
 <div>
-<a aria-label="Ver detalles de WTech Labs" class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#C2185B] transition-colors" href="#">
+<a aria-label="Ver detalles de WTech Labs" class="after:absolute after:inset-0 inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#C2185B] transition-colors" href="pantalla_detalle.html?ruta=labs">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
@@ -217,7 +221,7 @@
 </div>
 </article>
 <!-- Card 5: WTech Core -->
-<article class="bg-[#D81B60] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-core">
+<article class="bg-[#D81B60] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-core" style="position:relative">
 <div>
 <!-- Icon: Portafolio / Maletín -->
 <div class="w-14 h-14 mb-6 flex items-center justify-start text-white">
@@ -231,7 +235,7 @@
             </p>
 </div>
 <div>
-<a aria-label="Ver detalles de WTech Core" class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#D81B60] transition-colors" href="#">
+<a aria-label="Ver detalles de WTech Core" class="after:absolute after:inset-0 inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#D81B60] transition-colors" href="pantalla_detalle.html?ruta=core">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
@@ -239,7 +243,7 @@
 </div>
 </article>
 <!-- Card 6: WTech Lead -->
-<article class="bg-[#5E35B1] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-lead">
+<article class="bg-[#5E35B1] text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg card-transition" data-purpose="card-wtech-lead" style="position:relative">
 <div>
 <!-- Icon: Trofeo / Liderazgo -->
 <div class="w-14 h-14 mb-6 flex items-center justify-start text-white">
@@ -253,13 +257,16 @@
             </p>
 </div>
 <div>
-<a aria-label="Ver detalles de WTech Lead" class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#5E35B1] transition-colors" href="#">
+<a aria-label="Ver detalles de WTech Lead" class="after:absolute after:inset-0 inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#5E35B1] transition-colors" href="pantalla_detalle.html?ruta=lead">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
 </a>
 </div>
 </article>
+</div>
+<div class="mt-10 text-center">
+<a class="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-bold text-[#0b1033] border-2 border-[#0b1033] hover:bg-[#0b1033] hover:text-white transition-colors" href="pantalla_actividades.html">Ver todas las actividades por semestre</a>
 </div>
 </section>
 <!-- END: RoutesGridSection -->
@@ -279,7 +286,7 @@
 <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-[2rem] text-white leading-tight">
               Explora cada ruta y encuentra la que mejor se adapta a tus intereses y objetivos.
             </h2>
-<a class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-base font-semibold text-white bg-[#F02875] hover:bg-[#d81b60] shadow-lg shadow-pink-600/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200" href="#">
+<a class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-base font-semibold text-white bg-[#F02875] hover:bg-[#d81b60] shadow-lg shadow-pink-600/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200" href="pantalla_inscripcion.html">
 <span>Quiero inscribirme</span>
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
@@ -291,81 +298,40 @@
 </section>
 <!-- END: CallToActionBanner -->
 </main>
-<!-- BEGIN: MainFooter -->
-<footer class="bg-[#05081b] border-t border-slate-800 text-white pt-10 pb-8 px-6 lg:px-16" data-purpose="institutional-footer">
-<div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8">
-<!-- Universidad Católica y Acreditaciones -->
-<div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 sm:gap-8">
-<!-- Logo Institucional con Escudo -->
-<div class="flex items-center gap-3">
-<div class="w-10 h-12 bg-white/10 rounded flex items-center justify-center border border-white/20 p-1">
-<svg class="w-full h-full text-amber-400" fill="currentColor" viewbox="0 0 24 24">
-<path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 2.18l6 2.25v4.66c0 4.1-2.67 7.9-6 8.91-3.33-1.01-6-4.81-6-8.91V6.43l6-2.25z"></path>
-</svg>
-</div>
-<div class="text-left leading-tight">
-<p class="text-xs uppercase font-extrabold tracking-wider text-white">UNIVERSIDAD CATÓLICA</p>
-<p class="text-[10px] text-gray-300">de Colombia</p>
-<p class="text-[8px] text-gray-400 italic">Vigilada Mineducación</p>
-</div>
-</div>
-<div class="h-8 w-px bg-white/20 hidden sm:block"></div>
-<!-- Sello Acreditación Institucional Alta Calidad -->
-<div class="flex items-center gap-2">
-<div class="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-white">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-</svg>
-</div>
-<div class="text-left leading-none">
-<p class="text-[11px] font-bold text-white tracking-wide">Acreditación</p>
-<p class="text-[9px] text-gray-300 font-semibold uppercase tracking-wider">ALTA CALIDAD</p>
-</div>
-</div>
-<div class="h-8 w-px bg-white/20 hidden sm:block"></div>
-<!-- QS World University Rankings Badge -->
-<div class="flex items-center bg-[#E59819] text-[#111] px-2.5 py-1 rounded font-black text-xs tracking-tight shadow-sm">
-<span class="mr-1 text-[13px]">QS</span>
-<span class="text-[9px] uppercase leading-none font-bold text-black border-l border-black/30 pl-1">WORLD<br/>UNIVERSITY</span>
-</div>
-<!-- ICONTEC ISO Badge -->
-<div class="flex items-center gap-1.5 border border-white/30 rounded px-2 py-1 bg-white/5">
-<div class="w-5 h-5 rounded-full border border-white flex items-center justify-center text-[10px] font-bold">@</div>
-<div class="text-[8px] uppercase tracking-tighter text-white font-semibold">
-<span>icontec</span><br/>
-<span class="text-[7px] text-gray-300">ISO 21001</span>
-</div>
-</div>
-</div>
-<!-- Redes Sociales y Enlace Web Oficial -->
-<div class="flex flex-col sm:flex-row items-center gap-6 lg:border-l lg:border-white/20 lg:pl-8">
-<!-- Iconos Sociales -->
-<div class="flex items-center space-x-4 text-white">
-<!-- Instagram -->
-<a aria-label="Instagram" class="hover:text-pink-400 transition-colors" href="#">
-<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
-<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
-</svg>
+<!-- BEGIN: InstitutionalFooter (compartido) -->
+<footer class="bg-[#050814] text-white border-t border-white/5 mt-auto" data-purpose="institutional-footer">
+<div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+<div class="space-y-3">
+<a aria-label="WomenTech UCatólica - Inicio" class="inline-flex flex-col tracking-tight" href="pantalla_inicio.html">
+<span class="leading-none"><span class="text-white font-black text-xl tracking-wider">WOMEN</span> <span class="text-[#ec1d6c] font-black text-xl tracking-wider">TECH</span></span>
+<span class="text-[10px] text-sky-300 font-semibold tracking-widest mt-0.5">UCATÓLICA</span>
 </a>
-<!-- LinkedIn -->
-<a aria-label="LinkedIn" class="hover:text-blue-400 transition-colors" href="#">
-<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
-<path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
-</svg>
-</a>
-<!-- YouTube -->
-<a aria-label="YouTube" class="hover:text-red-500 transition-colors" href="#">
-<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
-<path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
-</svg>
-</a>
+<p class="text-sm text-slate-400 leading-relaxed max-w-xs">Conectando talento, liderando el cambio en STEAM.</p>
 </div>
-<!-- URL Institucional -->
-<a class="text-xs sm:text-sm font-medium tracking-wide text-gray-300 hover:text-white transition-colors" href="https://www.ucatolica.edu.co" rel="noopener noreferrer" target="_blank">
-          www.ucatolica.edu.co
-        </a>
+<nav aria-label="Enlaces del sitio">
+<h2 class="text-xs font-bold tracking-widest uppercase text-slate-400 mb-4">Navegación</h2>
+<ul class="grid grid-cols-2 gap-2 text-sm text-slate-300">
+<li><a class="hover:text-white" href="pantalla_inicio.html">Inicio</a></li>
+<li><a class="hover:text-white" href="pantalla_quienessomos.html">Quiénes somos</a></li>
+<li><a class="hover:text-white" href="pantalla_rutasdeformacion.html">Rutas de formación</a></li>
+<li><a class="hover:text-white" href="pantalla_actividades.html">Actividades</a></li>
+<li><a class="hover:text-white" href="pantalla_quienessomos.html#aliados">Aliados</a></li>
+<li><a class="hover:text-white" href="pantalla_inscripcion.html">Inscríbete</a></li>
+</ul>
+</nav>
+<div>
+<h2 class="text-xs font-bold tracking-widest uppercase text-slate-400 mb-4">Coordinación</h2>
+<p class="text-sm font-semibold text-white">Solangie Paola Garavito</p>
+<p class="text-sm text-slate-400">Docente y delegada de Responsabilidad Social</p>
+<a class="inline-block mt-3 text-sm text-slate-300 hover:text-white tracking-wide" href="https://www.ucatolica.edu.co" rel="noopener noreferrer" target="_blank">www.ucatolica.edu.co</a>
+</div>
+</div>
+<div class="border-t border-white/10">
+<div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+<p><span class="font-bold text-slate-200 uppercase tracking-wider">Universidad Católica de Colombia</span> · Vigilada Mineducación</p>
+<p>© <span data-anio="">2026</span> WomenTech UCatólica</p>
 </div>
 </div>
 </footer>
-<!-- END: MainFooter -->
+<!-- END: InstitutionalFooter -->
 </body></html>
