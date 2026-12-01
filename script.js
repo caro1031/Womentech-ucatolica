@@ -251,7 +251,9 @@ function renderActividades() {
       b.classList.toggle('border-slate-200', !activo);
     });
     lista.querySelectorAll('[data-ruta]').forEach(function (s) {
-      s.classList.toggle('hidden', id !== 'todas' && s.dataset.ruta !== id);
+      const oculta = id !== 'todas' && s.dataset.ruta !== id;
+      s.classList.toggle('hidden', oculta);
+      if (!oculta) reiniciarAnimacion(s, 'reaparecer');
     });
   }
 
@@ -269,6 +271,46 @@ function renderActividades() {
 }
 
 // ---------- Formulario de inscripción ----------
+// Las respuestas se envían al Google Form "WomenTech Registros".
+// Si se cambia el formulario, actualizar la URL y los códigos entry.*: se obtienen
+// en Google Forms con ⋮ > "Obtener vínculo prellenado" (cada pregunta aparece
+// en el vínculo como entry.NÚMERO=valor).
+const GOOGLE_FORM = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLScrts-zeNpFvddjm3H2IyyAq9F0prxm21o53jJmvrgLH40rxA/formResponse',
+  campos: {
+    nombre: 'entry.1485953118',
+    correo: 'entry.1875862099',
+    perfil: 'entry.27644506',
+    programa: 'entry.1890424282',
+    ruta: 'entry.906089821',
+    autorizacion: 'entry.1542243545'
+  }
+};
+
+function textoOpcion(select) {
+  const opcion = select.options[select.selectedIndex];
+  return opcion ? opcion.textContent.trim() : '';
+}
+
+function enviarAGoogleForms(form) {
+  const ruta = buscarRuta(form.ruta.value);
+  const valores = {
+    nombre: form.nombre.value.trim(),
+    correo: form.correo.value.trim(),
+    perfil: textoOpcion(form.perfil),
+    programa: textoOpcion(form.programa),
+    ruta: ruta ? ruta.nombre : textoOpcion(form.ruta),
+    autorizacion: 'Sí autoriza (' + new Date().toLocaleString('es-CO') + ')'
+  };
+  const cuerpo = new URLSearchParams();
+  Object.keys(GOOGLE_FORM.campos).forEach(function (clave) {
+    cuerpo.append(GOOGLE_FORM.campos[clave], valores[clave]);
+  });
+  // Google no permite leer la respuesta desde otra página (modo no-cors):
+  // la promesa solo falla si no hay conexión.
+  return fetch(GOOGLE_FORM.url, { method: 'POST', mode: 'no-cors', body: cuerpo });
+}
+
 function iniciarInscripcion() {
   const form = document.getElementById('form-inscripcion');
   if (!form) return;
@@ -293,22 +335,39 @@ function iniciarInscripcion() {
         ? 'Debes autorizar el tratamiento de tus datos para continuar.'
         : 'Revisa el campo "' + (etiqueta ? etiqueta.textContent.trim() : primero.name) + '": ' + primero.validationMessage;
       error.classList.remove('hidden');
+      reiniciarAnimacion(error, 'sacudir');
       primero.focus();
       return;
     }
     const datos = Object.fromEntries(new FormData(form).entries());
     datos.fecha = new Date().toISOString();
-    // Sin servidor todavía: se guarda en el navegador para no perder el envío.
+    // Copia de respaldo en el navegador por si el envío falla.
     const guardadas = JSON.parse(localStorage.getItem('wtech-inscripciones') || '[]');
     guardadas.push(datos);
     localStorage.setItem('wtech-inscripciones', JSON.stringify(guardadas));
 
-    const ruta = buscarRuta(datos.ruta);
-    document.getElementById('exito-nombre').textContent = datos.nombre.split(' ')[0];
-    document.getElementById('exito-ruta').textContent = ruta ? ruta.nombre : 'la ruta que mejor se adapte a ti';
-    form.classList.add('hidden');
-    exito.classList.remove('hidden');
-    exito.focus();
+    const boton = form.querySelector('button[type="submit"]');
+    const textoBoton = boton.querySelector('span');
+    boton.disabled = true;
+    boton.classList.add('opacity-70', 'cursor-wait');
+    textoBoton.textContent = 'Enviando…';
+
+    enviarAGoogleForms(form).then(function () {
+      const ruta = buscarRuta(datos.ruta);
+      document.getElementById('exito-nombre').textContent = datos.nombre.trim().split(' ')[0];
+      document.getElementById('exito-ruta').textContent = ruta ? ruta.nombre : 'la ruta que mejor se adapte a ti';
+      form.classList.add('hidden');
+      exito.classList.remove('hidden');
+      exito.focus();
+    }).catch(function () {
+      error.textContent = 'No pudimos enviar tu inscripción. Revisa tu conexión a internet e inténtalo de nuevo.';
+      error.classList.remove('hidden');
+      reiniciarAnimacion(error, 'sacudir');
+    }).finally(function () {
+      boton.disabled = false;
+      boton.classList.remove('opacity-70', 'cursor-wait');
+      textoBoton.textContent = 'Enviar inscripción';
+    });
   });
 
   document.getElementById('nueva-inscripcion').addEventListener('click', function () {
@@ -325,10 +384,179 @@ function actualizarAnio() {
   });
 }
 
+// =========================================================
+//   ANIMACIONES (estilos en animaciones.css)
+// =========================================================
+const REDUCIR_MOVIMIENTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Elementos que aparecen al hacer scroll. Se recorren en orden del documento
+// y se omite todo lo que ya está dentro de un elemento animado, para no
+// animar dos veces lo mismo.
+const SELECTOR_REVELAR = [
+  'h1', 'h2', 'p', 'blockquote', 'img', 'form',
+  '.grid > *', 'ul > li', 'article', '[data-purpose="highlight-quote-card"]',
+  'a.rounded-full', 'nav[aria-label="Otras rutas"] > a'
+].join(',');
+
+function iniciarRevelado() {
+  if (REDUCIR_MOVIMIENTO || !('IntersectionObserver' in window)) return;
+
+  const marcados = [];
+  document.querySelectorAll(SELECTOR_REVELAR).forEach(function (el) {
+    if (el.closest('header, footer, #menu-movil, #form-exito')) return;
+    if (el.parentElement && el.parentElement.closest('.rv')) return;
+    if (el.classList.contains('absolute')) return;
+    // Columnas de maquetación (no tarjetas): se animan sus partes por separado.
+    if (el.matches('.grid > *') && el.tagName !== 'ARTICLE' && el.querySelector('h1, h2, .grid')) return;
+    el.classList.add('rv');
+    if (el.tagName === 'IMG') el.classList.add('rv-img');
+    marcados.push(el);
+  });
+
+  // Escalonado: cada hermano animado entra un poco después del anterior.
+  marcados.forEach(function (el) {
+    let orden = 0;
+    let previo = el.previousElementSibling;
+    while (previo) {
+      if (previo.classList.contains('rv')) orden++;
+      previo = previo.previousElementSibling;
+    }
+    el.style.setProperty('--rv-delay', Math.min(orden * 90, 450) + 'ms');
+  });
+
+  const observador = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (entrada) {
+      if (!entrada.isIntersecting) return;
+      const el = entrada.target;
+      observador.unobserve(el);
+      el.classList.add('rv-in');
+      // Al terminar se quitan las clases para devolverle al elemento sus
+      // transiciones y efectos hover originales.
+      setTimeout(function () {
+        el.classList.remove('rv', 'rv-in', 'rv-img');
+        el.style.removeProperty('--rv-delay');
+      }, 1300);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  marcados.forEach(function (el) { observador.observe(el); });
+}
+
+// Números que cuentan desde 0 cuando aparecen en pantalla.
+function iniciarContadores() {
+  const elementos = document.querySelectorAll('[data-contar]');
+  if (!elementos.length) return;
+  if (REDUCIR_MOVIMIENTO || !('IntersectionObserver' in window)) return;
+
+  const observador = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (entrada) {
+      if (!entrada.isIntersecting) return;
+      const el = entrada.target;
+      observador.unobserve(el);
+      const final = parseInt(el.textContent, 10);
+      if (isNaN(final)) return;
+      const duracion = 1400;
+      const inicio = performance.now();
+      function paso(ahora) {
+        const t = Math.min((ahora - inicio) / duracion, 1);
+        const suavizado = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(final * suavizado);
+        if (t < 1) requestAnimationFrame(paso);
+      }
+      el.textContent = '0';
+      requestAnimationFrame(paso);
+    });
+  }, { threshold: 0.6 });
+
+  elementos.forEach(function (el) { observador.observe(el); });
+}
+
+// Encabezado compacto con sombra y barra de progreso de lectura.
+function iniciarEncabezado() {
+  const header = document.querySelector('[data-purpose="site-navigation-header"]');
+  if (!header) return;
+  const barra = document.createElement('div');
+  barra.className = 'barra-progreso';
+  barra.setAttribute('aria-hidden', 'true');
+  header.appendChild(barra);
+
+  const volver = document.createElement('button');
+  volver.type = 'button';
+  volver.className = 'volver-arriba';
+  volver.setAttribute('aria-label', 'Volver arriba');
+  volver.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+  volver.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: REDUCIR_MOVIMIENTO ? 'auto' : 'smooth' });
+  });
+  document.body.appendChild(volver);
+
+  let pendiente = false;
+  function actualizar() {
+    pendiente = false;
+    const y = window.scrollY;
+    const alto = document.documentElement.scrollHeight - window.innerHeight;
+    header.classList.toggle('con-scroll', y > 10);
+    barra.style.transform = 'scaleX(' + (alto > 0 ? Math.min(y / alto, 1) : 0) + ')';
+    volver.classList.toggle('visible', y > 600);
+  }
+  window.addEventListener('scroll', function () {
+    if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); }
+  }, { passive: true });
+  actualizar();
+}
+
+// Brillo y flecha animada en los botones principales.
+function iniciarBotones() {
+  document.querySelectorAll('a.rounded-full, button.rounded-full, button[type="submit"]').forEach(function (b) {
+    if (/\b(w-8|w-10|w-11)\b/.test(b.className)) return; // botones redondos de solo ícono
+    if (!/\bbg-/.test(b.className)) return;               // solo botones con fondo
+    b.classList.add('btn-brillo');
+  });
+}
+
+// Desvanecido al pasar de una pantalla a otra.
+function iniciarTransiciones() {
+  document.addEventListener('click', function (e) {
+    const enlace = e.target.closest('a[href]');
+    if (!enlace || e.defaultPrevented || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (enlace.target === '_blank' || enlace.hasAttribute('download')) return;
+    const destino = new URL(enlace.href, window.location.href);
+    if (destino.origin !== window.location.origin) return;
+    // Enlaces a otra sección de la misma página: solo scroll.
+    if (destino.pathname === window.location.pathname && destino.search === window.location.search) return;
+    if (REDUCIR_MOVIMIENTO) return;
+    e.preventDefault();
+    document.body.classList.add('saliendo');
+    setTimeout(function () { window.location.href = destino.href; }, 200);
+  });
+
+  // Al volver con el botón "atrás" el navegador puede restaurar la página oculta.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) {
+      document.body.classList.remove('saliendo');
+      document.body.classList.add('cargada');
+    }
+  });
+}
+
+function reiniciarAnimacion(el, clase) {
+  el.classList.remove(clase);
+  void el.offsetWidth; // fuerza al navegador a reiniciar la animación
+  el.classList.add(clase);
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   iniciarMenuMovil();
   renderDetalle();
   renderActividades();
   iniciarInscripcion();
   actualizarAnio();
+
+  iniciarBotones();
+  iniciarRevelado();
+  iniciarContadores();
+  iniciarEncabezado();
+  iniciarTransiciones();
+  requestAnimationFrame(function () { document.body.classList.add('cargada'); });
 });

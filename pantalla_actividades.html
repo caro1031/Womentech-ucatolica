@@ -26,6 +26,8 @@
       background: radial-gradient(circle at 80% 40%, rgba(216, 27, 107, 0.40) 0%, rgba(94, 37, 144, 0.25) 35%, rgba(7, 11, 30, 0) 70%);
     }
   </style>
+<link href="animaciones.css" rel="stylesheet"/>
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.body&&document.body.classList.add("cargada")},2500);</script>
 <script defer="" src="script.js"></script>
 </head>
 <body class="flex flex-col min-h-screen font-sans antialiased text-slate-800 bg-white selection:bg-pink-500 selection:text-white">
@@ -77,11 +79,11 @@
 </div>
 <div class="lg:col-span-4 grid grid-cols-2 gap-4">
 <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
-<p class="text-4xl font-extrabold text-[#ec1d6c]" id="total-semestrales">15</p>
+<p class="text-4xl font-extrabold text-[#ec1d6c]" data-contar="" id="total-semestrales">15</p>
 <p class="text-sm text-slate-300 mt-1">actividades cada semestre</p>
 </div>
 <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
-<p class="text-4xl font-extrabold text-[#ec1d6c]">6</p>
+<p class="text-4xl font-extrabold text-[#ec1d6c]" data-contar="">6</p>
 <p class="text-sm text-slate-300 mt-1">rutas de formación</p>
 </div>
 </div>
