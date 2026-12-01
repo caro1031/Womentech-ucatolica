@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Únete a WomenTech UCatólica - Formulario de inscripción</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0c1b33',
+              dark: '#081121',
+              pink: '#ff2d78',
+              pinkHover: '#e02266',
+              lightPurple: '#f1ebfc',
+              accentPurple: '#8250df'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-decorations">
+    /* Subtle geometric floating elements and backdrop */
+    .bg-soft-gradient {
+      background: radial-gradient(circle at 20% 35%, #efe5fd 0%, #f7f3fd 40%, #ffffff 75%);
+    }
+    .custom-form-shadow {
+      box-shadow: 0 20px 40px -15px rgba(13, 27, 51, 0.08), 0 0 1px 1px rgba(13, 27, 51, 0.04);
+    }
+    .active-nav-border {
+      position: relative;
+    }
+    .active-nav-border::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background-color: #ff2d78;
+      border-radius: 9999px;
+    }
+  </style>
+<script defer="" src="script.js"></script>
+</head>
+<body class="font-sans antialiased text-slate-800 bg-[#fbfbfe] flex flex-col min-h-screen">
+<!-- BEGIN: MainHeader (compartido) -->
+<header class="sticky top-0 z-50 bg-[#070b1e]/95 backdrop-blur border-b border-white/10" data-purpose="site-navigation-header">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+<a aria-label="WomenTech UCatólica - Inicio" class="flex flex-col tracking-tight" href="pantalla_inicio.html">
+<div class="flex items-center space-x-1.5 leading-none">
+<span class="text-white font-black text-xl tracking-wider">WOMEN</span>
+<span class="text-[#ec1d6c] font-black text-xl tracking-wider">TECH</span>
+</div>
+<span class="text-[10px] text-sky-300 font-semibold tracking-widest pl-0.5 mt-0.5">UCATÓLICA</span>
+</a>
+<nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-8 text-sm font-medium">
+<a class="text-slate-300 hover:text-white transition-colors py-2" href="pantalla_inicio.html">Inicio</a>
+<a class="text-slate-300 hover:text-white transition-colors py-2" href="pantalla_quienessomos.html">Quiénes somos</a>
+<a class="text-slate-300 hover:text-white transition-colors py-2" href="pantalla_rutasdeformacion.html">Rutas de formación</a>
+<a class="text-slate-300 hover:text-white transition-colors py-2" href="pantalla_actividades.html">Actividades</a>
+<a class="text-slate-300 hover:text-white transition-colors py-2" href="pantalla_quienessomos.html#aliados">Aliados</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-bold text-white bg-[#ec1d6c] hover:bg-[#d4135e] transition-all shadow-md" href="pantalla_inscripcion.html">Inscríbete</a>
+<button aria-controls="menu-movil" aria-expanded="false" aria-label="Abrir menú" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-white border border-white/20 hover:bg-white/10" data-menu-toggle="" type="button">
+<svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"></path></svg>
+</button>
+</div>
+</div>
+<nav aria-label="Navegación móvil" class="hidden lg:hidden border-t border-white/10 bg-[#070b1e]" id="menu-movil">
+<div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1 text-base">
+<a class="px-3 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white" href="pantalla_inicio.html">Inicio</a>
+<a class="px-3 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white" href="pantalla_quienessomos.html">Quiénes somos</a>
+<a class="px-3 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white" href="pantalla_rutasdeformacion.html">Rutas de formación</a>
+<a class="px-3 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white" href="pantalla_actividades.html">Actividades</a>
+<a class="px-3 py-3 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white" href="pantalla_quienessomos.html#aliados">Aliados</a>
+<a class="mt-2 text-center px-6 py-3 rounded-full font-bold text-white bg-[#ec1d6c] hover:bg-[#d4135e]" href="pantalla_inscripcion.html">Inscríbete</a>
+</div>
+</nav>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-grow bg-soft-gradient relative overflow-hidden py-10 lg:py-14 px-4 sm:px-6 lg:px-8">
+<!-- Title Section -->
+<div class="max-w-4xl mx-auto text-center mb-10 lg:mb-12">
+<h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#091834] tracking-tight leading-tight mb-3">
+        Únete a <span class="text-[#091834]">WomenTech UCatólica</span>
+</h1>
+<p class="text-slate-600 text-sm sm:text-base lg:text-[17px] max-w-2xl mx-auto font-normal leading-relaxed">
+        Forma parte de una comunidad que impulsa tu talento, conecta con nuevas oportunidades y te acompaña en tu desarrollo en áreas STEAM.
+      </p>
+</div>
+<!-- Layout Grid: Image & Form -->
+<div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-8">
+<!-- Visual Column (Student Image and Floating Shapes) -->
+<div class="lg:col-span-6 relative flex justify-center items-end" data-purpose="visual-presentation">
+<!-- Abstract Background Blobs -->
+<div class="absolute -top-10 -left-6 w-80 h-80 bg-purple-200/50 rounded-full blur-3xl -z-10"></div>
+<div class="absolute bottom-4 right-4 w-72 h-72 bg-pink-100/40 rounded-full blur-2xl -z-10"></div>
+<!-- 3D Geometric Floating Prisms / Diamonds -->
+<div class="absolute top-2 left-10 w-5 h-7 bg-purple-400 rotate-12 rounded-sm opacity-60 shadow-sm animate-pulse"></div>
+<div class="absolute top-14 left-4 w-3 h-4 bg-purple-300 rotate-45 rounded-sm opacity-70"></div>
+<div class="absolute -top-4 left-24 w-6 h-8 bg-purple-400 -rotate-12 rounded opacity-50"></div>
+<div class="absolute top-16 right-16 w-4 h-6 bg-purple-300 rotate-12 opacity-40"></div>
+<!-- Main Composition Image Card -->
+<div class="relative w-full max-w-[440px] rounded-3xl overflow-hidden shadow-xl border border-white/60 bg-white">
+<img alt="Estudiante WomenTech UCatólica" class="w-full h-auto object-cover object-left-top transform scale-[1.03] transition-transform duration-500 hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5JTMPiOtjRBwTN0zx7abD6DnZKH5Y35phOX28a-zfiSFexCKXK_w4bNCVhR7I7wOWXKSLisSoMrxitz3prIFKjtYOpz2Tibl6Njs7HGxnRwp0fvtd3GU9vIAmczzoTUH21DGzC4FePI5_sgnEE3soAqL68iI5645hZcH6rb3dn1YrYZTXzDK9s4QwnMgyJo_DGgEtPuME6VvzIuC-Y_FPmyAI9wyP69b-gYlkNd0GjXu_bOZx2p4ocxTslmdPYYDq4gA" style="max-height: 520px; object-position: 18% 28%;"/>
+</div>
+</div>
+<!-- Registration Form Column -->
+<div class="lg:col-span-6 flex justify-center lg:justify-start" data-purpose="registration-card" id="inscripcion">
+<div class="w-full max-w-[480px] bg-white rounded-3xl p-7 sm:p-9 custom-form-shadow border border-slate-100">
+<!-- Card Header -->
+<div class="mb-6">
+<h2 class="text-xl sm:text-2xl font-bold text-[#0c1b33] mb-1.5">
+              Formulario de inscripción
+            </h2>
+<p class="text-xs sm:text-[13px] text-slate-500">
+              Completa el formulario para ser parte de WomenTech UCatólica.
+            </p>
+</div>
+<!-- Card Form -->
+<form class="space-y-4 sm:space-y-5" id="form-inscripcion" novalidate="">
+<div data-purpose="input-group">
+<label class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5" for="nombre">Nombre completo</label>
+<input class="w-full px-4 py-2.5 sm:py-3 bg-slate-50/50 text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff2d78]/30 focus:border-[#ff2d78] transition" autocomplete="name" id="nombre" minlength="3" name="nombre" placeholder="Tu nombre" required="" type="text"/>
+</div>
+<div data-purpose="input-group">
+<label class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5" for="correo">Correo electrónico</label>
+<input class="w-full px-4 py-2.5 sm:py-3 bg-slate-50/50 text-slate-800 placeholder-slate-400 text-sm rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff2d78]/30 focus:border-[#ff2d78] transition" autocomplete="email" id="correo" name="correo" placeholder="tu.correo@ucatolica.edu.co" required="" type="email"/>
+<p class="mt-1 text-[11px] text-slate-500">Estudiantes: usa tu correo institucional. Egresadas: puedes usar tu correo personal.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div data-purpose="input-group">
+<label class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5" for="perfil">Soy</label>
+<div class="relative">
+<select class="w-full appearance-none px-4 py-2.5 sm:py-3 bg-slate-50/50 text-slate-700 text-sm rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff2d78]/30 focus:border-[#ff2d78] transition cursor-pointer pr-10" id="perfil" name="perfil" required="">
+<option disabled="" selected="" value="">Selecciona</option>
+<option value="estudiante">Estudiante</option>
+<option value="egresada">Egresada</option>
+<option value="docente">Docente</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400"><i class="fa-solid fa-chevron-down text-xs"></i></div>
+</div>
+</div>
+<div data-purpose="input-group">
+<label class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5" for="programa">Programa académico</label>
+<div class="relative">
+<select class="w-full appearance-none px-4 py-2.5 sm:py-3 bg-slate-50/50 text-slate-700 text-sm rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff2d78]/30 focus:border-[#ff2d78] transition cursor-pointer pr-10" id="programa" name="programa" required="">
+<option disabled="" selected="" value="">Selecciona tu programa</option>
+<option value="ing-sistemas">Ingeniería de Sistemas y Computación</option>
+<option value="ing-industrial">Ingeniería Industrial</option>
+<option value="ing-electronica">Ingeniería Electrónica y Telecomunicaciones</option>
+<option value="ing-civil">Ingeniería Civil</option>
+<option value="arquitectura">Arquitectura</option>
+<option value="otro">Otro programa</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400"><i class="fa-solid fa-chevron-down text-xs"></i></div>
+</div>
+</div>
+</div>
+<div data-purpose="input-group">
+<label class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5" for="ruta">Ruta de interés</label>
+<div class="relative">
+<select class="w-full appearance-none px-4 py-2.5 sm:py-3 bg-slate-50/50 text-slate-700 text-sm rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff2d78]/30 focus:border-[#ff2d78] transition cursor-pointer pr-10" id="ruta" name="ruta" required="">
+<option disabled="" selected="" value="">Selecciona una ruta</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400"><i class="fa-solid fa-chevron-down text-xs"></i></div>
+</div>
+<a class="mt-1 inline-block text-[11px] font-semibold text-[#ff2d78] hover:underline" href="pantalla_rutasdeformacion.html">¿No sabes cuál elegir? Conoce las rutas</a>
+</div>
+<label class="flex items-start gap-3 text-xs text-slate-600 leading-relaxed cursor-pointer" for="autorizacion">
+<input class="mt-0.5 rounded border-slate-300 text-[#ff2d78] focus:ring-[#ff2d78]" id="autorizacion" name="autorizacion" required="" type="checkbox" value="si"/>
+<span>Autorizo el tratamiento de mis datos personales para fines del programa WomenTech UCatólica.</span>
+</label>
+<p class="hidden text-sm font-medium text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3" id="form-error" role="alert"></p>
+<div class="pt-2">
+<button class="w-full py-3 sm:py-3.5 px-6 rounded-2xl bg-[#ff2d78] hover:bg-[#e9206c] text-white font-bold text-sm sm:text-base flex items-center justify-center space-x-2 transition shadow-md shadow-pink-500/25 active:scale-[0.99]" type="submit">
+<span>Enviar inscripción</span>
+<i class="fa-solid fa-arrow-right text-sm"></i>
+</button>
+</div>
+</form>
+<div class="hidden text-center py-6" id="form-exito" role="status" tabindex="-1">
+<div class="mx-auto w-16 h-16 rounded-full bg-green-50 text-green-600 flex items-center justify-center mb-4"><i class="fa-solid fa-check text-2xl"></i></div>
+<h3 class="text-xl font-bold text-[#0c1b33] mb-2">¡Gracias, <span id="exito-nombre"></span>!</h3>
+<p class="text-sm text-slate-600 leading-relaxed">Recibimos tu inscripción a <strong id="exito-ruta"></strong>. El equipo de WomenTech UCatólica te contactará por correo con los próximos encuentros.</p>
+<div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+<a class="px-6 py-2.5 rounded-full text-sm font-bold text-white bg-[#ff2d78] hover:bg-[#e9206c]" href="pantalla_actividades.html">Ver actividades</a>
+<button class="px-6 py-2.5 rounded-full text-sm font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50" id="nueva-inscripcion" type="button">Nueva inscripción</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: InstitutionalFooter (compartido) -->
+<footer class="bg-[#050814] text-white border-t border-white/5 mt-auto" data-purpose="institutional-footer">
+<div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+<div class="space-y-3">
+<a aria-label="WomenTech UCatólica - Inicio" class="inline-flex flex-col tracking-tight" href="pantalla_inicio.html">
+<span class="leading-none"><span class="text-white font-black text-xl tracking-wider">WOMEN</span> <span class="text-[#ec1d6c] font-black text-xl tracking-wider">TECH</span></span>
+<span class="text-[10px] text-sky-300 font-semibold tracking-widest mt-0.5">UCATÓLICA</span>
+</a>
+<p class="text-sm text-slate-400 leading-relaxed max-w-xs">Conectando talento, liderando el cambio en STEAM.</p>
+</div>
+<nav aria-label="Enlaces del sitio">
+<h2 class="text-xs font-bold tracking-widest uppercase text-slate-400 mb-4">Navegación</h2>
+<ul class="grid grid-cols-2 gap-2 text-sm text-slate-300">
+<li><a class="hover:text-white" href="pantalla_inicio.html">Inicio</a></li>
+<li><a class="hover:text-white" href="pantalla_quienessomos.html">Quiénes somos</a></li>
+<li><a class="hover:text-white" href="pantalla_rutasdeformacion.html">Rutas de formación</a></li>
+<li><a class="hover:text-white" href="pantalla_actividades.html">Actividades</a></li>
+<li><a class="hover:text-white" href="pantalla_quienessomos.html#aliados">Aliados</a></li>
+<li><a class="hover:text-white" href="pantalla_inscripcion.html">Inscríbete</a></li>
+</ul>
+</nav>
+<div>
+<h2 class="text-xs font-bold tracking-widest uppercase text-slate-400 mb-4">Coordinación</h2>
+<p class="text-sm font-semibold text-white">Solangie Paola Garavito</p>
+<p class="text-sm text-slate-400">Docente y delegada de Responsabilidad Social</p>
+<a class="inline-block mt-3 text-sm text-slate-300 hover:text-white tracking-wide" href="https://www.ucatolica.edu.co" rel="noopener noreferrer" target="_blank">www.ucatolica.edu.co</a>
+</div>
+</div>
+<div class="border-t border-white/10">
+<div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+<p><span class="font-bold text-slate-200 uppercase tracking-wider">Universidad Católica de Colombia</span> · Vigilada Mineducación</p>
+<p>© <span data-anio="">2026</span> WomenTech UCatólica</p>
+</div>
+</div>
+</footer>
+<!-- END: InstitutionalFooter -->
+</body></html>
